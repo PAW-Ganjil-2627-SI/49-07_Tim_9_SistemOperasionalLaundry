@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Pesanan;
+use App\Models\Bahan;
+use Illuminate\Http\Request;
+
+class PesananController extends Controller
+{
+    public function index()
+    {
+        $pesanan = Pesanan::orderBy('id', 'desc')->get();
+        return view('pesanan.index', compact('pesanan'));
+    }
+
+    public function create()
+    {
+        // Ambil bahan pembersih yang stoknya masih tersedia (> 0)
+        $bahans = Bahan::where('jumlah_stok', '>', 0)->orderBy('kategori', 'asc')->get();
+        return view('pesanan.create', compact('bahans'));
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nama_pelanggan' => 'required|string|max:255',
+            'nomor_hp' => 'required|numeric',
+            'alamat_lengkap' => 'required|string',
+            'jenis_paket' => 'required|string',
+            'bahan_pembersih' => 'nullable|string|max:255',
+            'kuantitas' => 'required|integer|min:1',
+        ]);
+
+        // Gabungkan pilihan Deterjen & Pewangi jika dipilih
+        $pilihanBahan = [];
+        if ($request->filled('deterjen')) {
+            $pilihanBahan[] = 'Deterjen: ' . $request->deterjen;
+        }
+        if ($request->filled('pewangi')) {
+            $pilihanBahan[] = 'Pewangi: ' . $request->pewangi;
+        }
+
+        $pesanan = Pesanan::create([
+            'nama_pelanggan' => $request->nama_pelanggan,
+            'nomor_hp' => $request->nomor_hp,
+            'alamat_lengkap' => $request->alamat_lengkap,
+            'jenis_paket' => $request->jenis_paket,
+            'bahan_pembersih' => count($pilihanBahan) > 0 ? implode(' | ', $pilihanBahan) : 'Standar Laundry',
+            'kuantitas' => $request->kuantitas,
+        ]);
+
+        return redirect()->route('pesanan.resi', $pesanan->id);
+    }
+
+    public function resi($id)
+    {
+        $pesanan = Pesanan::findOrFail($id);
+        return view('pesanan.resi', compact('pesanan'));
+    }
+
+    public function edit($id)
+    {
+        $pesanan = Pesanan::findOrFail($id);
+        return view('pesanan.edit', compact('pesanan'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'nama_pelanggan' => 'required|string|max:255',
+            'nomor_hp' => 'required|numeric',
+            'alamat_lengkap' => 'required|string',
+            'jenis_paket' => 'required|string',
+            'kuantitas' => 'required|integer|min:1',
+        ]);
+
+        $pesanan = Pesanan::findOrFail($id);
+        $pesanan->update($request->only([
+            'nama_pelanggan',
+            'nomor_hp',
+            'alamat_lengkap',
+            'jenis_paket',
+            'kuantitas',
+        ]));
+
+        return redirect()->route('pesanan.index')->with('success', 'Data pesanan berhasil diperbarui!');
+    }
+
+    public function destroy($id)
+    {
+        $pesanan = Pesanan::findOrFail($id);
+        $pesanan->delete();
+
+        return redirect()->route('pesanan.index')->with('success', 'Data pesanan berhasil dihapus!');
+    }
+}
