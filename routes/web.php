@@ -1,20 +1,46 @@
 <?php
+
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\PesananController; // Pastikan ini ada di atas
-// Rute Login & Logout
+use App\Http\Controllers\PesananController;
+use App\Http\Controllers\BahanController;
+use App\Http\Controllers\LayananController;
+
+// 1. HALAMAN PUBLIK PENGUNJUNG (Tanpa Login)
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
+
+Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.index');
+Route::get('/pesanan/create', [PesananController::class, 'create'])->name('pesanan.create');
+Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
+Route::get('/pesanan/{id}/resi', [PesananController::class, 'resi'])->name('pesanan.resi');
+
+// 2. LOGIN & LOGOUT ADMIN / PETUGAS
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-// Admin dan Petugas boleh melihat, menambah, mengubah
+
+// 3. DASHBOARD ADMIN & PETUGAS (Wajib Login + Middleware Role)
 Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
+    // Modul Data Pelanggan / Pesanan
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
-    Route::get('/pesanan/create', [PesananController::class, 'create'])->name('pesanan.create');
-    Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
     Route::get('/pesanan/{id}/edit', [PesananController::class, 'edit'])->name('pesanan.edit');
     Route::put('/pesanan/{id}', [PesananController::class, 'update'])->name('pesanan.update');
+
+    // Modul Bahan Pembersih
+    Route::get('/bahan', [BahanController::class, 'index'])->name('bahan.index');
+    Route::post('/bahan', [BahanController::class, 'store'])->name('bahan.store');
+    Route::put('/bahan/{id}', [BahanController::class, 'update'])->name('bahan.update');
+
+    // Modul Kelola Layanan & Tarif (Tambah & Edit)
+    Route::post('/layanan', [LayananController::class, 'store'])->name('layanan.store');
+    Route::put('/layanan/{id}', [LayananController::class, 'update'])->name('layanan.update');
 });
 
-// HANYA Admin yang boleh menghapus
+// 4. HAPUS DATA KHUSUS ADMIN
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/pesanan/{id}', [PesananController::class, 'destroy'])->name('pesanan.destroy');
+    Route::delete('/bahan/{id}', [BahanController::class, 'destroy'])->name('bahan.destroy');
+    Route::delete('/layanan/{id}', [LayananController::class, 'destroy'])->name('layanan.destroy');
 });
