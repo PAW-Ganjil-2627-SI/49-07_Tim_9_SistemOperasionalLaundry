@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Mesin extends Model
 {
+    public $timestamps = false;
     protected $table = 'mesin';
 
     protected $primaryKey = 'id_mesin';
