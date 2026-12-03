@@ -24,7 +24,7 @@ class MesinController extends Controller
         $request->validate([
             'jenis_mesin' => 'required',
             'merek' => 'required',
-            'kapasitas_kg' => 'required|numeric',
+            'kapasitas_kg' => 'required|numeric|min:1|max:1000',
             'status_operasional' => 'required',
         ]);
 
