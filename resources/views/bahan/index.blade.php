@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -290,6 +290,7 @@
                     <a href="{{ route('home') }}">Beranda</a>
                     <a href="{{ route('bahan.index') }}" class="active">Bahan Pembersih</a>
                     <a href="{{ route('layanan.index') }}">Layanan & Tarif</a>
+                    <a href="{{ route('mesin.index') }}">Peralatan</a>
                     <a href="{{ route('pesanan.index') }}">Data Pelanggan</a>
                 </div>
 

@@ -1,10 +1,11 @@
-<?php
+﻿<?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\BahanController;
 use App\Http\Controllers\LayananController;
+use App\Http\Controllers\MesinController;
 
 // 1. HALAMAN PUBLIK PENGUNJUNG (Tanpa Login)
 Route::get('/', function () {
@@ -36,6 +37,12 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
     // Modul Kelola Layanan & Tarif (Tambah & Edit)
     Route::post('/layanan', [LayananController::class, 'store'])->name('layanan.store');
     Route::put('/layanan/{id}', [LayananController::class, 'update'])->name('layanan.update');
+
+    // Modul Inventaris Mesin
+    Route::get('/mesin', [MesinController::class, 'index'])->name('mesin.index');
+    Route::get('/mesin/create', [MesinController::class, 'create'])->name('mesin.create');
+    Route::post('/mesin', [MesinController::class, 'store'])->name('mesin.store');
+    Route::patch('/mesin/{id}/status', [MesinController::class, 'updateStatus'])->name('mesin.updateStatus');
 });
 
 // 4. HAPUS DATA KHUSUS ADMIN
@@ -43,4 +50,5 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/pesanan/{id}', [PesananController::class, 'destroy'])->name('pesanan.destroy');
     Route::delete('/bahan/{id}', [BahanController::class, 'destroy'])->name('bahan.destroy');
     Route::delete('/layanan/{id}', [LayananController::class, 'destroy'])->name('layanan.destroy');
+    Route::delete('/mesin/{id}', [MesinController::class, 'destroy'])->name('mesin.destroy');
 });
