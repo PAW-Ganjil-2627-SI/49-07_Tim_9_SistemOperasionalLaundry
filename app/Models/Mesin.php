@@ -10,8 +10,6 @@ class Mesin extends Model
 
     protected $primaryKey = 'id_mesin';
 
-    public $timestamps = false;
-
     protected $fillable = [
         'jenis_mesin',
         'merek',
