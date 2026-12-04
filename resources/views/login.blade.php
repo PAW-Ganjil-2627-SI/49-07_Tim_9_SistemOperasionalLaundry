@@ -117,6 +117,7 @@
 
         <button type="submit" class="btn btn-login">Login</button>
     </form>
+        <a href="{{ url('/') }}" style="display:block; width:100%; box-sizing:border-box; margin-top:12px; padding:12px; background-color:#f1f5f9; color:#475569; text-align:center; text-decoration:none; border-radius:10px; font-size:14px; font-weight:600;">Kembali ke Beranda</a>
 </div>
 
 </body>

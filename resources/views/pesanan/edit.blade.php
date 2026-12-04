@@ -13,11 +13,20 @@
             <div class="mb-3"><label>No HP</label><input type="text" name="nomor_hp" value="{{ $pesanan->nomor_hp }}" class="form-control" required></div>
             <div class="mb-3"><label>Alamat</label><textarea name="alamat_lengkap" class="form-control" required>{{ $pesanan->alamat_lengkap }}</textarea></div>
             <div class="mb-3"><label>Paket</label>
-                <select name="jenis_paket" class="form-control">
+                <select name="jenis_paket" class="form-control" required>
+                @if($pesanan->jenis_paket && $layanans->where('nama_layanan', $pesanan->jenis_paket)->isEmpty())
+                    <option value="{{ $pesanan->jenis_paket }}" selected>{{ $pesanan->jenis_paket }}</option>
+                @endif
+                @forelse($layanans as $l)
+                    <option value="{{ $l->nama_layanan }}" {{ $pesanan->jenis_paket == $l->nama_layanan ? 'selected' : '' }}>
+                        {{ $l->nama_layanan }} (Rp {{ number_format($l->harga, 0, ',', '.') }} / {{ $l->satuan ?? 'kg' }})
+                    </option>
+                @empty
                     <option value="Kiloan" {{ $pesanan->jenis_paket == 'Kiloan' ? 'selected' : '' }}>Kiloan</option>
                     <option value="Satuan" {{ $pesanan->jenis_paket == 'Satuan' ? 'selected' : '' }}>Satuan</option>
                     <option value="Express" {{ $pesanan->jenis_paket == 'Express' ? 'selected' : '' }}>Express</option>
-                </select>
+                @endforelse
+            </select>
             </div>
             <div class="mb-3"><label>Kuantitas</label><input type="text" name="kuantitas" value="{{ $pesanan->kuantitas }}" class="form-control" required></div>
             <button type="submit" class="btn btn-primary">Update Data</button>

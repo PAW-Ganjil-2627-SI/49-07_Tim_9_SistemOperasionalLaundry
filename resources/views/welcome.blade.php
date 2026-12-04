@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FreshLaundry - Laundry Bersih, Wangi, & Cepat</title>
+    <title>Laundry-In - Laundry Bersih, Wangi, & Cepat</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -119,20 +119,18 @@
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3" style="max-width: 1140px;">
             <a href="{{ url('/') }}" class="brand-wrapper">
                 <span class="brand-dot"></span>
-                <span>FreshLaundry</span>
+                <span>Laundry-In</span>
             </a>
 
             <div class="d-flex flex-wrap align-items-center gap-4">
-                <a href="{{ route('bahan.index') }}" class="nav-link-custom">Bahan Pembersih</a>
-                <a href="{{ route('layanan.index') }}" class="nav-link-custom">Layanan & Tarif</a>
-
                 @auth
+                    <a href="{{ route('bahan.index') }}" class="nav-link-custom">Bahan Pembersih</a>
+                    <a href="{{ route('layanan.index') }}" class="nav-link-custom">Layanan & Tarif</a>
                     <a href="{{ route('pesanan.index') }}" class="btn-pill-outline">Dashboard ({{ auth()->user()->role }})</a>
+                    <a href="{{ route('pesanan.create') }}" class="btn-pill-primary">Pesan Sekarang</a>
                 @else
                     <a href="{{ route('login') }}" class="nav-link-custom">Login Admin & Petugas</a>
                 @endauth
-
-                <a href="{{ route('pesanan.create') }}" class="btn-pill-primary">Pesan Sekarang</a>
             </div>
         </div>
     </nav>
@@ -155,7 +153,7 @@
                     <p class="hero-subtitle">
                         Solusi terbaik untuk pakaian kotormu. Tinggal pesan, kurir kami yang jemput dan antar kembali.
                     </p>
-                    <a href="{{ route('pesanan.create') }}" class="btn-pill-primary px-4 py-3">Pesan Sekarang</a>
+                    <a href="{{ route('layanan.index') }}" class="btn-pill-primary px-4 py-3">Pesan Sekarang</a>
                 </div>
 
                 <div class="col-lg-6 text-center">

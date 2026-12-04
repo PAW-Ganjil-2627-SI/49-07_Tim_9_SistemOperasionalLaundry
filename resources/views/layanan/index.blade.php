@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -271,11 +271,11 @@
                         @csrf
                         <button type="submit" class="btn-logout">Logout</button>
                     </form>
+        <a href="{{ url('/') }}" style="display:block; width:100%; box-sizing:border-box; margin-top:12px; padding:12px; background-color:#f1f5f9; color:#475569; text-align:center; text-decoration:none; border-radius:10px; font-size:14px; font-weight:600;">Kembali ke Beranda</a>
                 </div>
             @else
                 <div class="nav-menu">
                     <a href="{{ route('home') }}">Beranda</a>
-                    <a href="{{ route('bahan.index') }}">Bahan Pembersih</a>
                     <a href="{{ route('layanan.index') }}" class="active">Layanan & Tarif</a>
                 </div>
 
@@ -340,6 +340,7 @@
                                     @method('DELETE')
                                     <button type="submit" class="btn-delete" onclick="return confirm('Hapus layanan ini?')">Hapus</button>
                                 </form>
+        <a href="{{ url('/') }}" style="display:block; width:100%; box-sizing:border-box; margin-top:12px; padding:12px; background-color:#f1f5f9; color:#475569; text-align:center; text-decoration:none; border-radius:10px; font-size:14px; font-weight:600;">Kembali ke Beranda</a>
                                 @endif
                             </div>
                         @else
@@ -393,6 +394,7 @@
                                 <button type="submit" class="btn btn-primary" style="background-color: #2563eb; border-radius: 10px;">Simpan Perubahan</button>
                             </div>
                         </form>
+        <a href="{{ url('/') }}" style="display:block; width:100%; box-sizing:border-box; margin-top:12px; padding:12px; background-color:#f1f5f9; color:#475569; text-align:center; text-decoration:none; border-radius:10px; font-size:14px; font-weight:600;">Kembali ke Beranda</a>
                     </div>
                 </div>
             </div>
@@ -446,6 +448,7 @@
 
                     <button type="submit" class="btn-primary-custom">Simpan Layanan & Tarif</button>
                 </form>
+        <a href="{{ url('/') }}" style="display:block; width:100%; box-sizing:border-box; margin-top:12px; padding:12px; background-color:#f1f5f9; color:#475569; text-align:center; text-decoration:none; border-radius:10px; font-size:14px; font-weight:600;">Kembali ke Beranda</a>
             </div>
         </div>
         @endauth

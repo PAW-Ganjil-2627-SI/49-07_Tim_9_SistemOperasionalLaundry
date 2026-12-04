@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Pesanan - FreshLaundry</title>
+    <title>Tambah Pesanan - Laundry-In</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -137,7 +137,7 @@
 <div class="form-card">
     <div class="brand-badge">
         <span class="brand-dot"></span>
-        <span>FreshLaundry</span>
+        <span>Laundry-In</span>
     </div>
     <h1 class="page-title">Tambah Pesanan Baru</h1>
     <p class="page-subtitle">Lengkapi data di bawah ini untuk memesan layanan laundry.</p>
@@ -182,10 +182,16 @@
         <div class="mb-3">
             <label for="jenis_paket" class="form-label">Pilih Paket Laundry</label>
             <select name="jenis_paket" id="jenis_paket" class="form-select" required>
-                <option value="Kiloan" data-harga="7000" data-satuan="kg">Kiloan (Rp 7.000 / kg)</option>
-                <option value="Cuci Setrika" data-harga="9000" data-satuan="kg">Cuci Setrika (Rp 9.000 / kg)</option>
-                <option value="Express" data-harga="14000" data-satuan="kg">Express 6 Jam (Rp 14.000 / kg)</option>
-                <option value="Satuan" data-harga="20000" data-satuan="pcs">Satuan / Bedcover (Rp 20.000 / pcs)</option>
+                @forelse($layanans as $l)
+                    <option value="{{ $l->nama_layanan }}" data-harga="{{ (int) $l->harga }}" data-satuan="{{ $l->satuan ?? 'kg' }}" {{ old('jenis_paket') == $l->nama_layanan ? 'selected' : '' }}>
+                        {{ $l->nama_layanan }} (Rp {{ number_format($l->harga, 0, ',', '.') }} / {{ $l->satuan ?? 'kg' }})
+                    </option>
+                @empty
+                    <option value="Kiloan" data-harga="7000" data-satuan="kg">Kiloan (Rp 7.000 / kg)</option>
+                    <option value="Cuci Setrika" data-harga="9000" data-satuan="kg">Cuci Setrika (Rp 9.000 / kg)</option>
+                    <option value="Express" data-harga="14000" data-satuan="kg">Express 6 Jam (Rp 14.000 / kg)</option>
+                    <option value="Satuan" data-harga="20000" data-satuan="pcs">Satuan / Bedcover (Rp 20.000 / pcs)</option>
+                @endforelse
             </select>
         </div>
 

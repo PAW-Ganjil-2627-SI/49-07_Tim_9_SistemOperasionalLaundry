@@ -38,6 +38,13 @@
                 Login
             </button>
         </form>
+
+        <a href="{{ route('home') }}"
+           style="display: block; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 12px; background-color: #f1f5f9; color: #475569; text-align: center; text-decoration: none; border-radius: 10px; font-size: 14px; font-weight: 600; transition: background-color 0.2s;"
+           onmouseover="this.style.backgroundColor='#e2e8f0'"
+           onmouseout="this.style.backgroundColor='#f1f5f9'">
+            Kembali ke Beranda
+        </a>
     </div>
 </div>
 @endsection

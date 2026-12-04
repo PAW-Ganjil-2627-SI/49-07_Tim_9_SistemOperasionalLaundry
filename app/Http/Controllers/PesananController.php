@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Pesanan;
 use App\Models\Bahan;
+use App\Models\Layanan;
 use Illuminate\Http\Request;
 
 class PesananController extends Controller
@@ -16,9 +17,9 @@ class PesananController extends Controller
 
     public function create()
     {
-        // Ambil bahan pembersih yang stoknya masih tersedia (> 0)
         $bahans = Bahan::where('jumlah_stok', '>', 0)->orderBy('kategori', 'asc')->get();
-        return view('pesanan.create', compact('bahans'));
+        $layanans = Layanan::orderBy('id', 'asc')->get();
+        return view('pesanan.create', compact('bahans', 'layanans'));
     }
 
     public function store(Request $request)
@@ -32,7 +33,6 @@ class PesananController extends Controller
             'kuantitas' => 'required|integer|min:1',
         ]);
 
-        // Gabungkan pilihan Deterjen & Pewangi jika dipilih
         $pilihanBahan = [];
         if ($request->filled('deterjen')) {
             $pilihanBahan[] = 'Deterjen: ' . $request->deterjen;
@@ -62,7 +62,8 @@ class PesananController extends Controller
     public function edit($id)
     {
         $pesanan = Pesanan::findOrFail($id);
-        return view('pesanan.edit', compact('pesanan'));
+        $layanans = Layanan::orderBy('id', 'asc')->get();
+        return view('pesanan.edit', compact('pesanan', 'layanans'));
     }
 
     public function update(Request $request, $id)
