@@ -58,3 +58,6 @@ Route::get('/api/layanans', function () {
     return \App\Models\Layanan::all();
 });
 
+Route::get('/api/pesanan', function () {
+    return \App\Models\Pesanan::all();
+});
