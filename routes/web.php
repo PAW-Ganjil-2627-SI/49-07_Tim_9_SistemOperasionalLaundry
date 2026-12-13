@@ -52,3 +52,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/layanan/{id}', [LayananController::class, 'destroy'])->name('layanan.destroy');
     Route::delete('/mesin/{id}', [MesinController::class, 'destroy'])->name('mesin.destroy');
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/layanans', function () {
+    return \App\Models\Layanan::all();
+});
+
