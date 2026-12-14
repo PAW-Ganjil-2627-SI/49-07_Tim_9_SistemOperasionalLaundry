@@ -52,3 +52,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/layanan/{id}', [LayananController::class, 'destroy'])->name('layanan.destroy');
     Route::delete('/mesin/{id}', [MesinController::class, 'destroy'])->name('mesin.destroy');
 });
+// 5. ENDPOINT API PUBLIK 
+Route::get('/api/layanan', function () {
+    return \App\Models\Layanan::all();
+});
