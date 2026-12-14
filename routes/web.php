@@ -56,3 +56,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::get('/api/layanan', function () {
     return \App\Models\Layanan::all();
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/layanans', function () {
+    return \App\Models\Layanan::all();
+});
+
+Route::get('/api/pesanan', function () {
+    return \App\Models\Pesanan::all();
+});
