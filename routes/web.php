@@ -6,6 +6,7 @@ use App\Http\Controllers\PesananController;
 use App\Http\Controllers\BahanController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\MesinController;
+use App\Http\Controllers\PelangganController;
 
 // 1. HALAMAN PUBLIK PENGUNJUNG (Tanpa Login)
 Route::get('/', function () {
@@ -24,7 +25,14 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // 3. DASHBOARD ADMIN & PETUGAS (Wajib Login + Middleware Role)
 Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
-    // Modul Data Pelanggan / Pesanan
+    // Modul Data Pelanggan
+    Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
+    Route::get('/pelanggan/create', [PelangganController::class, 'create'])->name('pelanggan.create');
+    Route::post('/pelanggan', [PelangganController::class, 'store'])->name('pelanggan.store');
+    Route::get('/pelanggan/{id}/edit', [PelangganController::class, 'edit'])->name('pelanggan.edit');
+    Route::put('/pelanggan/{id}', [PelangganController::class, 'update'])->name('pelanggan.update');
+
+    // Modul Data Pesanan
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{id}/edit', [PesananController::class, 'edit'])->name('pesanan.edit');
     Route::put('/pesanan/{id}', [PesananController::class, 'update'])->name('pesanan.update');
@@ -47,7 +55,8 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
 // 4. HAPUS DATA KHUSUS ADMIN
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::delete('/pesanan/{id}', [PesananController::class, 'destroy'])->name('pesanan.destroy');
+    Route::delete('/pelanggan/{id}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
+    Route::delete('/pesanan/{id}',[PesananController::class, 'destroy'])->name('pesanan.destroy');
     Route::delete('/bahan/{id}', [BahanController::class, 'destroy'])->name('bahan.destroy');
     Route::delete('/layanan/{id}', [LayananController::class, 'destroy'])->name('layanan.destroy');
     Route::delete('/mesin/{id}', [MesinController::class, 'destroy'])->name('mesin.destroy');
