@@ -26,11 +26,13 @@ class PesananController extends Controller
     {
         $request->validate([
             'nama_pelanggan' => 'required|string|max:255',
-            'nomor_hp' => 'required|numeric',
+            'nomor_hp' => 'required|digits_between:10,15', 
             'alamat_lengkap' => 'required|string',
             'jenis_paket' => 'required|string',
             'bahan_pembersih' => 'nullable|string|max:255',
             'kuantitas' => 'required|integer|min:1',
+        ], [
+            'nomor_hp.digits_between' => 'Nomor HP harus berupa angka dengan panjang 10 sampai 15 digit.',
         ]);
 
         $pilihanBahan = [];
@@ -70,10 +72,12 @@ class PesananController extends Controller
     {
         $request->validate([
             'nama_pelanggan' => 'required|string|max:255',
-            'nomor_hp' => 'required|numeric',
+            'nomor_hp' => 'required|digits_between:10,15', // <-- DIUBAH: wajib angka 10-15 digit
             'alamat_lengkap' => 'required|string',
             'jenis_paket' => 'required|string',
             'kuantitas' => 'required|integer|min:1',
+        ], [
+            'nomor_hp.digits_between' => 'Nomor HP harus berupa angka dengan panjang 10 sampai 15 digit.',
         ]);
 
         $pesanan = Pesanan::findOrFail($id);
