@@ -19,6 +19,7 @@ class PesananController extends Controller
     {
         $bahans = Bahan::where('jumlah_stok', '>', 0)->orderBy('kategori', 'asc')->get();
         $layanans = Layanan::orderBy('id', 'asc')->get();
+        $bahans = Bahan::orderBy('merek_bahan', 'asc')->get();
         return view('pesanan.create', compact('bahans', 'layanans'));
     }
 
@@ -31,6 +32,7 @@ class PesananController extends Controller
             'jenis_paket' => 'required|string',
             'bahan_pembersih' => 'nullable|string|max:255',
             'kuantitas' => 'required|integer|min:1',
+            'bahan_id' => 'nullable|exists:bahans,id'
         ], [
             'nomor_hp.digits_between' => 'Nomor HP harus berupa angka dengan panjang 10 sampai 15 digit.',
         ]);
@@ -50,6 +52,7 @@ class PesananController extends Controller
             'jenis_paket' => $request->jenis_paket,
             'bahan_pembersih' => count($pilihanBahan) > 0 ? implode(' | ', $pilihanBahan) : 'Standar Laundry',
             'kuantitas' => $request->kuantitas,
+            'bahan_id' => $request->bahan_id,
         ]);
 
         return redirect()->route('pesanan.resi', $pesanan->id);
@@ -65,8 +68,8 @@ class PesananController extends Controller
     {
         $pesanan = Pesanan::findOrFail($id);
         $layanans = Layanan::orderBy('id', 'asc')->get();
-        return view('pesanan.edit', compact('pesanan', 'layanans'));
-    }
+        $bahans = Bahan::orderBy('merek_bahan')->get();
+        return view('pesanan.edit', compact('pesanan', 'layanans', 'bahans'));
 
     public function update(Request $request, $id)
     {
@@ -76,6 +79,7 @@ class PesananController extends Controller
             'alamat_lengkap' => 'required|string',
             'jenis_paket' => 'required|string',
             'kuantitas' => 'required|integer|min:1',
+            'bahan_id' => 'nullable|exists:bahans,id',
         ], [
             'nomor_hp.digits_between' => 'Nomor HP harus berupa angka dengan panjang 10 sampai 15 digit.',
         ]);
@@ -87,6 +91,7 @@ class PesananController extends Controller
             'alamat_lengkap',
             'jenis_paket',
             'kuantitas',
+            'bahan_id',
         ]));
 
         return redirect()->route('pesanan.index')->with('success', 'Data pesanan berhasil diperbarui!');

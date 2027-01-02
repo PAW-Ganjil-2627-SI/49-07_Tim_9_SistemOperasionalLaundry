@@ -17,4 +17,7 @@ class Bahan extends Model
         'jumlah_stok',
         'satuan',
     ];
+    public function pesanans(){
+        return $this->hasMany(Pesanan::class,'bahan_id');
+    }
 }

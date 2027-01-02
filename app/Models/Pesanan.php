@@ -19,5 +19,10 @@ class Pesanan extends Model
         'jenis_paket',
         'bahan_pembersih',
         'kuantitas',
+        'layanan_id',
     ];
+
+    public function bahan(){
+        return $this->belongsTo(Bahan::class, 'bahan_id');
+    }
 }
