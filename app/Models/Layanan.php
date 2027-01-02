@@ -17,5 +17,10 @@ class Layanan extends Model
         'satuan',
         'estimasi_waktu',
         'deskripsi',
+        'mesin_id',
     ];
+    public function mesin() {
+        return $this->belongsTo(Mesin::class,'mesin_id','id_mesin');
+
+    }
 }

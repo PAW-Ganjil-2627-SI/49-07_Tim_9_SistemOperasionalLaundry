@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Layanan;
+use App\Models\Mesin;
 use Illuminate\Http\Request;
 
 class LayananController extends Controller
@@ -10,7 +11,8 @@ class LayananController extends Controller
     public function index()
     {
         $layanans = Layanan::orderBy('id', 'asc')->get();
-        return view('layanan.index', compact('layanans'));
+        $mesins = Mesin::all();
+        return view('layanan.index', compact('layanans','mesins'));
     }
 
     public function store(Request $request)
@@ -20,6 +22,7 @@ class LayananController extends Controller
             'harga' => 'required|integer|min:0',
             'satuan' => 'required|string|max:50',
             'estimasi_waktu' => 'required|string|max:100',
+            'mesin_id' => 'nullable|exists:mesins,id',
             'deskripsi' => 'nullable|string',
         ]);
 
@@ -42,6 +45,7 @@ class LayananController extends Controller
             'satuan' => 'required|string|max:50',
             'estimasi_waktu' => 'required|string|max:100',
             'deskripsi' => 'nullable|string',
+             'mesin_id' => 'nullable|exists:mesins,id',
         ]);
 
         $layanan = Layanan::findOrFail($id);
