@@ -575,6 +575,9 @@
                 </div>
             @endif
 
+            <div class="row mb-3">
+                <div class="col">Mesin : {{$totalBahan}} </div>
+                <div class="col">Bahan : {{$totalMesin}}</div>
             <!-- TABEL INVENTARIS -->
             <div class="table-wrapper">
 

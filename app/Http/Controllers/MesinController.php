@@ -64,4 +64,14 @@ public function updateStatus(Request $request, $id)
     return redirect('/mesin')
         ->with('success', 'Status operasional berhasil diperbarui!');
 }
+    public funtion Bahan(){
+        return this -> hasmany (Bahan:class, 'id_mesin', 'id_mesin')
+    }
+
+    public duntion index(){
+        $totalBahan = Mesin::count();
+        $totalBahan = Mesin::where(
+            'Merek_Bahan'
+        )->count();
+    }
 }

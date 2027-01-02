@@ -59,4 +59,15 @@ class BahanController extends Controller
 
         return redirect()->route('bahan.index')->with('success', 'Data bahan pembersih berhasil dihapus!');
     }
+
+    public function mesin {
+        return this -> belongto (Mesin:class, 'id_Bahan', 'id_Bahan')
+    }
+
+    public function index(){
+        $totalMesin = Bahan::count();
+        $totalMesin = Mesin::where(
+            'Merek_Mesin'
+        )->count();
+    }
 }
