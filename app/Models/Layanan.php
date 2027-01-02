@@ -18,4 +18,9 @@ class Layanan extends Model
         'estimasi_waktu',
         'deskripsi',
     ];
+
+    public function bahans()
+    {
+        return $this->hasMany(Bahan::class);
+    }
 }

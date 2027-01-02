@@ -16,5 +16,11 @@ class Bahan extends Model
         'merek_bahan',
         'jumlah_stok',
         'satuan',
+        'layanan_id'
     ];
+
+    public function layanan()
+    {
+        return $this->hasMany(Bahan::class);
+    }
 }
